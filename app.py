@@ -27,7 +27,9 @@ st.set_page_config(page_title="PREV_RISQUE · Risques par commune", page_icon="�
 
 NAVY, TEAL, AMBER, RED, GREY = "#14213D", "#1F8A8A", "#F4A261", "#E76F51", "#8A94A6"
 DATA_DIR = Path(os.environ.get("PREV_DATA", "data"))
-F_BASE = DATA_DIR / "clean" / "base_communes_v3_qualifiee.csv"
+F_BASE = next((p for p in (DATA_DIR / "clean" / "base_communes_v3_qualifiee.csv",
+                           DATA_DIR / "clean" / "base_communes_v3_qualifiee.csv.gz") if p.exists()),
+              DATA_DIR / "clean" / "base_communes_v3_qualifiee.csv")   # le .csv.gz (compressé) est accepté
 F_SERIE = DATA_DIR / "clean" / "catnat_commune_annee.csv"
 F_GEOJSON = DATA_DIR / "raw" / "contours" / "communes-1000m.geojson"
 F_NOMS = DATA_DIR / "clean" / "catnat_par_commune_propre.csv"
@@ -248,8 +250,8 @@ kpi(k[3], "Arrêtés CatNat (total)", fmt(d["total_catnat"].sum()), f"{fmt(d['to
 kpi(k[4], "Avec PPR opposable", fmt((d["ppr_total"] > 0).sum()), f"{fmt(100 * (d['ppr_total'] > 0).mean(), 1)} % des communes")
 st.write("")
 
-tabs = st.tabs(["🗺️ Carte", "📊 Types de risques", "🎯 Exposition × vulnérabilité",
-                "🔎 Fiche commune", "🧪 Qualité des données", "📘 Méthode"])
+tabs = st.tabs(["Carte", "Types de risques", "Exposition × vulnérabilité",
+                "Fiche commune", "Qualité des données", "Méthode"])
 
 # ----------------------------------------------------------------------------------------------
 # 1. Carte
